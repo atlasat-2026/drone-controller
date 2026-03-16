@@ -13,7 +13,7 @@ fn run_cbindgen(cargo_dir: &Path, target_dir: &Path) {
 
     cbindgen::Builder::new()
         .with_crate(cargo_dir)
-        .with_language(cbindgen::Language::C)
+        .with_language(cbindgen::Language::Cxx)
         .generate()
         .expect("Unable to generate bindings")
         .write_to_file(&out);

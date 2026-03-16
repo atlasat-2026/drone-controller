@@ -2,14 +2,13 @@
 [package]
 name = "drone_controller"
 version = "0.1.0"
-edition = "2018"
+edition = "2024"
 
 [lib]
 crate-type = ["staticlib"]
 
 [build-dependencies]
-bindgen = "0.58"
-cbindgen = "0.19"
+cbindgen = "0.29"
 
 
 [dependencies]

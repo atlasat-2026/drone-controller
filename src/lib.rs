@@ -17,7 +17,7 @@ pub extern "C" fn create(c: config::ControllerConfig) -> *mut StackedController 
 
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn destroy(ptr: *mut ControllerConfig) {
+pub unsafe extern "C" fn destroy(ptr: *mut StackedController) {
     assert!(!ptr.is_null());
     let _x = unsafe { Box::from_raw(ptr) };
 }
