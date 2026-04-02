@@ -7,7 +7,7 @@ pub enum MotorMixingMode {
 }
 impl Default for MotorMixingMode {
     fn default() -> Self {
-        Self::ThrottleAuthorityReasonable { min_scale: 0.1 }
+        Self::ThrottleAuthorityReasonable { min_scale: 0.05 }
     }
 }
 
