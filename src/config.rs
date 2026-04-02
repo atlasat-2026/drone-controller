@@ -19,6 +19,7 @@ pub struct ControllerStackConfig {
 
     /// Maximum angular rate (rad/s) that joystick input maps to
     pub max_rate: f32,
+    pub max_linvel: f32,
 }
 
 #[repr(C)]

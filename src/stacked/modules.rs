@@ -4,11 +4,13 @@ use nalgebra as na;
 
 pub mod acceleration;
 pub mod angular_rate;
+pub mod position;
 pub mod rotation;
 pub mod velocity;
 
 pub use acceleration::AccelerationController;
 pub use angular_rate::AngularRateController;
+pub use position::PositionController;
 pub use rotation::RotationController;
 pub use velocity::VelocityController;
 

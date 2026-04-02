@@ -25,10 +25,11 @@ pub struct DroneState {
 }
 
 pub struct StackedController {
+    pub angvel_rt: ModuleRuntime<AngularRateController>,
     pub rotation_rt: ModuleRuntime<RotationController>,
-    pub rate_rt: ModuleRuntime<AngularRateController>,
     pub linaccel_rt: ModuleRuntime<AccelerationController>,
     pub linvel_rt: ModuleRuntime<VelocityController>,
+    pub position_rt: ModuleRuntime<PositionController>,
 
     mixer: MotorMixer,
     config: ControllerConfig,
@@ -45,6 +46,10 @@ impl StackedController {
         let min_throttle = 0.0;
         let max_throttle = 1.0;
 
+        let position_ctrl = PositionController::new(
+            PidProcessor::new(&config.stack.position_pid),
+            config.stack.max_linvel,
+        );
         let lin_vel_ctrl = VelocityController::new(PidProcessor::new(&config.stack.linvel_pid));
         let lin_accel_ctrl =
             AccelerationController::new(max_throttle, min_throttle, config.max_thrust);
@@ -54,8 +59,9 @@ impl StackedController {
         Self {
             linaccel_rt: ModuleRuntime::new(lin_accel_ctrl, config.stack.rotation_pid.frequency),
             rotation_rt: ModuleRuntime::new(rotation_ctrl, config.stack.rotation_pid.frequency),
-            rate_rt: ModuleRuntime::new(rate_ctrl, config.stack.rate_pid.frequency),
+            angvel_rt: ModuleRuntime::new(rate_ctrl, config.stack.rate_pid.frequency),
             linvel_rt: ModuleRuntime::new(lin_vel_ctrl, config.stack.linvel_pid.frequency),
+            position_rt: ModuleRuntime::new(position_ctrl, config.stack.position_pid.frequency),
             mixer: MotorMixer {
                 motor_map: config.motor_map,
                 min_throttle: 0.0,
@@ -111,8 +117,19 @@ impl DroneController for StackedController {
             let rotation_setpoint = if self.input.mode != ModeInput::Rotation {
                 let lin_accel_setpoint = if self.input.mode != ModeInput::Acceleration {
                     let lin_vel_setpoint: Velocity = if self.input.mode != ModeInput::Velocity {
-                        println!("LAYER NOT IMPLENETED. TAKING 0 AS INPUT;");
-                        Velocity(na::Vector3::zeros())
+                        let position_setpoint: Position = if self.input.mode != ModeInput::Position
+                        {
+                            println!("LAYER NOT IMPLENETED. TAKING 0 AS INPUT;");
+                            Position(na::Vector3::zeros())
+                        } else {
+                            Position(na::vector![
+                                self.input.position.x,
+                                self.input.position.y,
+                                self.input.position.z
+                            ])
+                        };
+                        self.position_rt
+                            .update(position_setpoint, &self.drone_state, frame_dt)
                     } else {
                         Velocity(na::vector![
                             self.input.velocity.x,
@@ -135,7 +152,6 @@ impl DroneController for StackedController {
                 throttle = ret.1 .0;
                 ret.0
             } else {
-                // println!("Rotation!");
                 Rotation(na::vector![
                     self.input.rotation.roll,
                     self.input.rotation.pitch,
@@ -155,7 +171,7 @@ impl DroneController for StackedController {
         };
 
         let torque = self
-            .rate_rt
+            .angvel_rt
             .update(angular_rate_setpoint, &self.drone_state, frame_dt);
 
         self.mixer.mix(throttle, torque.0)

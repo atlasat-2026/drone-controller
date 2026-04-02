@@ -13,9 +13,9 @@ pub struct JoystickInput {
 #[repr(C)]
 #[derive(Default, Clone, Copy, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct PositionInput {
-    pub lat: f32,
-    pub long: f32,
-    pub alt: f32,
+    pub x: f32,
+    pub y: f32,
+    pub z: f32,
 }
 
 #[repr(C)]
@@ -50,7 +50,7 @@ pub enum ModeInput {
     Rotation,
     Acceleration,
     Velocity,
-    Navigation,
+    Position,
 }
 
 #[repr(C)]
