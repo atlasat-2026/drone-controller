@@ -64,8 +64,8 @@ impl StackedController {
             position_rt: ModuleRuntime::new(position_ctrl, config.stack.position_pid.frequency),
             mixer: MotorMixer {
                 motor_map: config.motor_map,
-                min_throttle: 0.0,
-                max_throttle: 1.0,
+                min_throttle: min_throttle,
+                max_throttle: max_throttle,
                 mixing_mode: mixer::MotorMixingMode::default(),
             },
 

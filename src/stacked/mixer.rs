@@ -82,9 +82,9 @@ impl MotorMixer {
         let delta_dif = max_delta - min_delta;
 
         if delta_dif > throttle_range_len {
-            scale *= throttle_range_len / delta_dif * 0.99;
-            max_delta *= throttle_range_len / delta_dif * 0.99;
-            min_delta *= throttle_range_len / delta_dif * 0.99;
+            scale *= throttle_range_len / delta_dif * 0.98;
+            max_delta *= throttle_range_len / delta_dif * 0.98;
+            min_delta *= throttle_range_len / delta_dif * 0.98;
         }
 
         let lim_throttle = throttle.clamp(
