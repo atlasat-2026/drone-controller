@@ -54,15 +54,13 @@ pub extern "C" fn set_input(ptr: *mut StackedController, inp: Input) {
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn set_cur_rot(ptr: *mut StackedController, parts: Vec3C, scalar: f32) {
+pub extern "C" fn set_cur_rot(ptr: *mut StackedController, rot: QuatC) {
     let controller = unsafe {
         assert!(!ptr.is_null());
         &mut *ptr
     };
 
-    let quat: na::UnitQuaternion<f32> =
-        na::UnitQuaternion::from_quaternion(na::Quaternion::from_parts(scalar, parts.into()));
-    controller.set_rotation(quat);
+    controller.set_rotation(rot.into());
 }
 
 #[unsafe(no_mangle)]

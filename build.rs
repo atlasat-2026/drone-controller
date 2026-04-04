@@ -16,6 +16,7 @@ fn run_cbindgen(cargo_dir: &Path, target_dir: &Path) {
     cbindgen::Builder::new()
         .with_crate(cargo_dir)
         .with_language(cbindgen::Language::Cxx)
+        .with_namespace("dcont")
         .with_pragma_once(true)
         .generate()
         .expect("Unable to generate bindings")
