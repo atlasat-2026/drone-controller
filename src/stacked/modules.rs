@@ -1,6 +1,7 @@
 use crate::DroneState;
 use crate::PidConfig;
 use nalgebra as na;
+use nalgebra::zero;
 
 pub mod acceleration;
 pub mod angular_rate;
@@ -99,6 +100,12 @@ impl PidProcessor {
             integral: na::Vector3::zeros(),
             last_error: na::Vector3::zeros(),
         }
+    }
+
+    pub fn reset_state(&mut self) {
+        self.integral = na::Vector3::<f32>::zeros();
+        self.last_error = na::Vector3::<f32>::zeros();
+        // self.last_error = 0.0;
     }
 
     pub fn update(

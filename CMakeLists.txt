@@ -21,7 +21,7 @@ set(RUST_STATIC_LIBRARY "${RUST_TARGET_DIR}/${CARGO_TARGET}/${CARGO_BUILD_TYPE}/
 
 idf_component_register(
     SRCS "placeholder.c"
-    INCLUDE_DIRS "" "${RUST_INCLUDE_DIR}"
+    INCLUDE_DIRS "" 
     PRIV_REQUIRES "${RUST_DEPS}"
 )
 idf_build_get_property(sdkconfig SDKCONFIG)

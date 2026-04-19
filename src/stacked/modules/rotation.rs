@@ -3,7 +3,7 @@ use nalgebra::UnitQuaternion;
 use crate::stacked::modules::*;
 
 pub struct RotationController {
-    pid: PidProcessor,
+    pub pid: PidProcessor,
 }
 impl RotationController {
     pub fn new(pid: PidProcessor) -> Self {

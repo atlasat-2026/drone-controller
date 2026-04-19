@@ -1,7 +1,7 @@
 use crate::stacked::modules::*;
 
 pub struct VelocityController {
-    pid: PidProcessor,
+    pub pid: PidProcessor,
 }
 
 impl VelocityController {

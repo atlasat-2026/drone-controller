@@ -1,7 +1,7 @@
 use crate::stacked::modules::*;
 
 pub struct AngularRateController {
-    pid: PidProcessor,
+    pub pid: PidProcessor,
 }
 
 impl AngularRateController {

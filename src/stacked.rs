@@ -42,6 +42,9 @@ pub struct StackedController {
 }
 
 impl StackedController {
+    pub fn set_max_linvel(&mut self, max_linvel: f32) {
+        self.position_rt.module.max_linvel = max_linvel;
+    }
     pub fn new(config: ControllerConfig) -> Self {
         let min_throttle = 0.0;
         let max_throttle = 1.0;

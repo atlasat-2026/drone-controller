@@ -26,7 +26,7 @@ pub struct ControllerStackConfig {
 pub struct ControllerConfig {
     pub stack: ControllerStackConfig,
 
-    // For each motor, [Pitch, Roll, Yaw] (Rotation around x,y,z)
+    // For each motor, [Roll, Pitch, Yaw] (Rotation around x,y,z)
     pub motor_map: [[f32; 3]; 4],
 
     pub mass: f32,

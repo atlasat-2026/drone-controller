@@ -53,6 +53,17 @@ pub extern "C" fn set_input(ptr: *mut StackedController, inp: Input) {
     controller.set_input(inp);
 }
 
+
+#[unsafe(no_mangle)]
+pub extern "C" fn set_max_linvel(ptr: *mut StackedController, max_linvel: f32) {
+    let controller = unsafe {
+        assert!(!ptr.is_null());
+        &mut *ptr
+    };
+
+    controller.set_max_linvel(max_linvel);
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn set_cur_rot(ptr: *mut StackedController, rot: QuatC) {
     let controller = unsafe {
@@ -91,4 +102,18 @@ pub extern "C" fn set_cur_pos(ptr: *mut StackedController, pos: Vec3C) {
     };
 
     controller.set_pos(pos.into());
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn reset_pid_states(ptr: *mut StackedController){
+    let controller = unsafe {
+        assert!(!ptr.is_null());
+        &mut *ptr
+    };
+    controller.angvel_rt.module.pid.reset_state();
+    controller.rotation_rt.module.pid.reset_state();
+    // controller.linaccel_rt.module.pid.reset_state();
+    controller.linvel_rt.module.pid.reset_state();
+    controller.position_rt.module.pid.reset_state();
+
 }

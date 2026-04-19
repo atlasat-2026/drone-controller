@@ -1,8 +1,8 @@
 use crate::stacked::modules::*;
 
 pub struct PositionController {
-    pid: PidProcessor,
-    max_linvel: f32,
+    pub pid: PidProcessor,
+    pub max_linvel: f32,
 }
 
 impl PositionController {
